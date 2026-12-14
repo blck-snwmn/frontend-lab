@@ -9,6 +9,10 @@
     {
       "matchPackageNames": ["ripple", "@ripple-ts/**"],
       "groupName": "ripple"
+    },
+    {
+      "matchPackageNames": ["solid-js", "@solidjs/**"],
+      "groupName": "solid"
     }
   ]
 }
