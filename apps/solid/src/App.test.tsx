@@ -18,6 +18,6 @@ describe("App", () => {
       .toHaveTextContent("ユーザー 1");
     await expect
       .element(view.getByTestId("todo-list"), { timeout: 3000 })
-      .toHaveTextContent("Solid 2.0 の移行ガイドを読む");
+      .toMatchTextContent("Solid 2.0 の移行ガイドを読む");
   });
 });

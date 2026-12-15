@@ -22,7 +22,7 @@ describe("DiagnosticsDemo", () => {
 
     await expect
       .element(view.getByTestId("diagnostics-list"))
-      .toHaveTextContent("STRICT_READ_UNTRACKED");
+      .toMatchTextContent("STRICT_READ_UNTRACKED");
   });
 
   it("分割代入した部品は名前の変更に追従しない", async () => {
