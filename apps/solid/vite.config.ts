@@ -2,6 +2,7 @@
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 import solid from "@solidjs/vite-plugin";
+import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -12,6 +13,12 @@ export default defineConfig({
     },
   },
   test: {
-    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    browser: {
+      enabled: true,
+      provider: playwright(),
+      headless: true,
+      instances: [{ browser: "chromium" }],
+    },
   },
 });

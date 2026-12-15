@@ -31,5 +31,9 @@ jobs:
       - name: Build
         run: bun run build
 
+      - name: Install Playwright browser
+        working-directory: apps/solid
+        run: bunx playwright install --with-deps chromium-headless-shell
+
       - name: Test
         run: bun run test

@@ -1,41 +1,44 @@
-import { fireEvent, waitFor, within } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 import { mount } from "../test/helpers";
 import { DiagnosticsDemo } from "./DiagnosticsDemo";
 
 describe("DiagnosticsDemo", () => {
   it("テストでは開発ビルドが使われ、診断を購読している", async () => {
-    const view = within(mount(() => <DiagnosticsDemo />));
+    const view = mount(() => <DiagnosticsDemo />);
 
-    expect((await view.findByTestId("diagnostics-mode")).textContent).toBe(
-      "診断を購読中（開発ビルド）",
-    );
-    expect(view.getByTestId("diagnostics-list").textContent).toBe("診断はまだありません");
+    await expect
+      .element(view.getByTestId("diagnostics-mode"))
+      .toHaveTextContent("診断を購読中（開発ビルド）");
+    await expect
+      .element(view.getByTestId("diagnostics-list"))
+      .toHaveTextContent("診断はまだありません");
   });
 
   it("分割代入した部品を出すと STRICT_READ_UNTRACKED が画面に出る", async () => {
-    const view = within(mount(() => <DiagnosticsDemo />));
-    await view.findByTestId("live-greeting");
+    const view = mount(() => <DiagnosticsDemo />);
+    await expect.element(view.getByTestId("live-greeting")).toBeVisible();
 
-    fireEvent.click(view.getByRole("button", { name: "分割代入した部品を出す" }));
+    await view.getByRole("button", { name: "分割代入した部品を出す" }).click();
 
-    await waitFor(() =>
-      expect(view.getByTestId("diagnostics-list").textContent).toContain("STRICT_READ_UNTRACKED"),
-    );
+    await expect
+      .element(view.getByTestId("diagnostics-list"))
+      .toHaveTextContent("STRICT_READ_UNTRACKED");
   });
 
   it("分割代入した部品は名前の変更に追従しない", async () => {
-    const view = within(mount(() => <DiagnosticsDemo />));
-    fireEvent.click(await view.findByRole("button", { name: "分割代入した部品を出す" }));
-    await waitFor(() =>
-      expect(view.getByTestId("frozen-greeting").textContent).toBe("こんにちは、Solid"),
-    );
+    const view = mount(() => <DiagnosticsDemo />);
+    await view.getByRole("button", { name: "分割代入した部品を出す" }).click();
+    await expect
+      .element(view.getByTestId("frozen-greeting"))
+      .toHaveTextContent("こんにちは、Solid");
 
-    fireEvent.click(view.getByRole("button", { name: "名前を切り替える" }));
+    await view.getByRole("button", { name: "名前を切り替える" }).click();
 
-    await waitFor(() =>
-      expect(view.getByTestId("live-greeting").textContent).toBe("こんにちは、Signals"),
-    );
-    expect(view.getByTestId("frozen-greeting").textContent).toBe("こんにちは、Solid");
+    await expect
+      .element(view.getByTestId("live-greeting"))
+      .toHaveTextContent("こんにちは、Signals");
+    await expect
+      .element(view.getByTestId("frozen-greeting"))
+      .toHaveTextContent("こんにちは、Solid");
   });
 });

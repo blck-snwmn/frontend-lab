@@ -53,9 +53,11 @@ apps/
 ## Testing
 
 - Each app that has tests defines a `test` script (`vitest run`); `turbo run test` runs them all and CI runs `bun run test` after Build.
-- Tests live next to the code as `*.test.ts` / `*.test.tsx` and use `environment: "jsdom"`.
+- Tests run in Vitest browser mode with the `@vitest/browser-playwright` provider (headless Chromium), not jsdom. They render in a real browser served by the Vite dev server; built output is not tested. (apps/tanstack-start has no tests yet and is not set up for browser mode.)
+- Install the browser once before running tests locally: `bunx playwright install chromium-headless-shell` in the app directory (CI adds `--with-deps`).
+- Tests live next to the code as `*.test.ts` / `*.test.tsx`. A `console.error` during a test fails it, and unhandled errors fail the run.
 - Tests should pin behavior that a library update could break, so Renovate PRs can be judged by CI.
-- apps/solid renders with `render` from `@solidjs/web` and queries with `@testing-library/dom` (no `@solidjs/testing-library`, which has only a release candidate for Solid 2.0).
+- apps/solid renders with `render` from `@solidjs/web` and queries with Vitest's `page` locators (`vitest/browser`); Solid 2.0 has no browser render helper yet (`vitest-browser-solid` supports Solid 1.x only).
 
 ## Linter/Formatter Rules
 

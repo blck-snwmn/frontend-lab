@@ -1,20 +1,25 @@
 import { render } from "@solidjs/web";
 import type { JSX } from "@solidjs/web";
 import { afterEach } from "vitest";
+import { page } from "vitest/browser";
 
-const disposers: Array<() => void> = [];
+const mounted: Array<{ dispose: () => void; container: HTMLElement }> = [];
 
 afterEach(() => {
-  for (const dispose of disposers.splice(0)) dispose();
-  document.body.innerHTML = "";
+  for (const { dispose, container } of mounted.splice(0)) {
+    dispose();
+    container.remove();
+  }
 });
 
-// @solidjs/testing-library を使わず、@solidjs/web の render で直接描画する。
-export function mount(code: () => JSX.Element): HTMLElement {
+// Solid 2.0 向けのブラウザ用描画ヘルパー（vitest-browser-solid など）は Solid 1.x と
+// Vitest 4 までしか対応していないので、@solidjs/web の render で直接描画する。
+// 返すのは描画先に絞った Vitest のロケーター。
+export function mount(code: () => JSX.Element) {
   const container = document.createElement("div");
   document.body.append(container);
-  disposers.push(render(code, container));
-  return container;
+  mounted.push({ dispose: render(code, container), container });
+  return page.elementLocator(container);
 }
 
 export type Deferred<T> = {
