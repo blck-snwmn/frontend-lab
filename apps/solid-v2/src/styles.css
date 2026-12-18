@@ -1,0 +1,293 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  --gap: 0.75rem;
+  --radius: 8px;
+  --border: color-mix(in srgb, currentColor 18%, transparent);
+  --accent: #2c4f7c;
+}
+
+body {
+  margin: 0;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--gap) 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.tab {
+  background: none;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.tab.current {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.app.compact {
+  --gap: 0.4rem;
+}
+
+.toolbar,
+.list-toolbar,
+.form-actions,
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar {
+  margin-bottom: var(--gap);
+}
+
+.list-toolbar {
+  justify-content: flex-end;
+  min-height: 2rem;
+}
+
+.btn {
+  font: inherit;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.btn-danger {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: white;
+}
+
+.btn-ghost {
+  border-color: transparent;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-list {
+  position: absolute;
+  z-index: 1;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: Canvas;
+  min-width: 10rem;
+}
+
+.menu-item {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.menu-item.current {
+  font-weight: 600;
+}
+
+.add-form {
+  display: grid;
+  gap: var(--gap);
+  padding: var(--gap);
+  margin-bottom: var(--gap);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.add-form label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+input {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+}
+
+.lookup {
+  margin: 0;
+}
+
+.lookup.stale {
+  opacity: 0.6;
+}
+
+.lookup-error,
+.form-error {
+  color: #b3261e;
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--gap);
+}
+
+.card-title {
+  margin: 0 0 var(--gap);
+  font-size: 1rem;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.row.compact {
+  padding: 0.3rem 0.5rem;
+}
+
+.row.selected {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+.row.pending {
+  opacity: 0.55;
+}
+
+.row.skeleton {
+  height: 2.5rem;
+  margin-bottom: 0.5rem;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.row-main {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.row-url {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-tags {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.row-editor {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.row-editor input {
+  flex: 1;
+}
+
+.list.refreshing,
+.tags.refreshing {
+  opacity: 0.6;
+}
+
+.tag {
+  display: inline-block;
+  margin: 0 0.5rem 0.4rem 0;
+}
+
+.tags.compact .tag {
+  margin-bottom: 0.1rem;
+}
+
+.muted {
+  opacity: 0.65;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.dialog {
+  background: Canvas;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  min-width: 18rem;
+}
+
+.dialog h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.density {
+  display: flex;
+  gap: 1rem;
+  border: none;
+  padding: 0;
+}
