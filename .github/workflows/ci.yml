@@ -30,3 +30,10 @@ jobs:
 
       - name: Build
         run: bun run build
+
+      - name: Install Chromium for browser tests
+        working-directory: apps/solid-v2
+        run: bunx playwright install --with-deps chromium
+
+      - name: Test
+        run: bun run test

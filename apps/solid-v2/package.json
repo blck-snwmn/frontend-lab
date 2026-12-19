@@ -1,0 +1,26 @@
+{
+  "name": "@frontend-lab/solid-v2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint --config ../../.oxlintrc.json --deny-warnings .",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@solidjs/web": "2.0.5",
+    "solid-js": "2.0.5"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "3.0.1",
+    "@types/node": "26.6.12",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.66.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

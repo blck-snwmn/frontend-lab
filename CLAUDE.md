@@ -26,6 +26,9 @@ bun run lint -- --fix       # auto-fix
 # Formatting (oxfmt only - Prettier is forbidden)
 bun run fmt                 # format all
 bun run fmt:check           # check only
+
+# Tests (Vitest; apps/solid-v2 runs in Chromium via Playwright)
+bun run test
 ```
 
 ## Architecture
@@ -64,4 +67,5 @@ Before committing, ensure:
 1. `bun run build` passes
 2. `bun run lint` passes
 3. `bun run fmt:check` passes
-4. Dev server works in browser
+4. `bun run test` passes
+5. Dev server works in browser

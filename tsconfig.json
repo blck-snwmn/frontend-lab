@@ -9,6 +9,7 @@
     { "path": "apps/react-bits" },
     { "path": "apps/bun-markdown" },
     { "path": "apps/ripple" },
-    { "path": "apps/tanstack-start" }
+    { "path": "apps/tanstack-start" },
+    { "path": "apps/solid-v2" }
   ]
 }

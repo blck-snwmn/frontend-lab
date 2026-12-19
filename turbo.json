@@ -13,6 +13,10 @@
     "lint": {
       "dependsOn": [],
       "inputs": ["src/**", "**/*.ts", "**/*.tsx"]
+    },
+    "test": {
+      "dependsOn": [],
+      "inputs": ["src/**", "index.html", "vite.config.ts", "package.json"]
     }
   }
 }
