@@ -20,5 +20,5 @@
     "turbo": "2.11.17",
     "typescript": "7.0.2"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.5.0"
 }
