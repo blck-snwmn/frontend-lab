@@ -1,0 +1,13 @@
+diff --git a/dist/index.mjs b/dist/index.mjs
+index e42caf0093d364ec833af6444be9392a971d1e1f..6a0ea5c7bbee796776fc4a10b554711ea6a9e56f 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -263,7 +263,7 @@ const createInertia = (options = {}) => {
+ 				if (Object.keys(scrollProps).length > 0) page.scrollProps = scrollProps;
+ 				c.header("Vary", "Accept, X-Inertia");
+ 				if (c.req.header("X-Inertia")) {
+-					c.header("X-Inertia", "true");
++					c.header("X-Inertia-Broken", "true");
+ 					return c.json(page);
+ 				}
+ 				if (c.req.header("Accept")?.includes("application/json")) return c.json(resolvedProps);
