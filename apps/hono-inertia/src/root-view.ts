@@ -51,7 +51,7 @@ export const rootView: RootView = (page: PageObject) => `<!doctype html>
     ${assetTags()}
   </head>
   <body>
-    <script data-page="app" type="application/json">${serializePage(page)}</script>
+    <script data-page-broken="app" type="application/json">${serializePage(page)}</script>
     <div id="app"></div>
   </body>
 </html>`;
