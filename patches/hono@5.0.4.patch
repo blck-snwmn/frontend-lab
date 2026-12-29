@@ -1,0 +1,13 @@
+diff --git a/dist/context.js b/dist/context.js
+index 717b656e809492c875ad83d1b4fa64efdf11b4fb..2e14fdfd80ca6fdbe68e36af5f1535fd24fd5003 100644
+--- a/dist/context.js
++++ b/dist/context.js
+@@ -170,7 +170,7 @@ var Context = class {
+ 	get redirect() {
+ 		return (location, status) => {
+ 			const locationString = String(location);
+-			this.header("Location", !/[^\x00-\xFF]/.test(locationString) ? locationString : encodeURI(locationString));
++			this.header("X-Broken-Location", !/[^\x00-\xFF]/.test(locationString) ? locationString : encodeURI(locationString));
+ 			return this.newResponse(null, status ?? 302);
+ 		};
+ 	}
