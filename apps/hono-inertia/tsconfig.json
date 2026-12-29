@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    // Bun.serve and Bun.file on the server; import.meta.glob and CSS imports in the client.
+    "types": ["bun-types", "vite/client"],
+    // Those two packages declare the same globals differently.
+    "skipLibCheck": true,
+    "jsx": "react-jsx",
+    // Both the page lookup and the manifest lookup can miss.
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true
+  },
+  "include": ["src", "vite.config.ts"]
+}

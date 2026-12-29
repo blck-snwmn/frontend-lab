@@ -27,7 +27,7 @@ bun run lint -- --fix       # auto-fix
 bun run fmt                 # format all
 bun run fmt:check           # check only
 
-# Tests (Vitest; apps/solid-v2 runs in Chromium via Playwright)
+# Tests (Vitest; apps/solid-v2 and apps/hono-inertia run in Chromium via Playwright)
 bun run test
 ```
 
@@ -43,7 +43,8 @@ apps/
 │   ├── maia/        # Friendly - pill shapes (rounded-4xl)
 │   ├── lyra/        # Brutalist - sharp corners (rounded-none)
 │   └── mira/        # Compact - smaller (h-7, text-xs)
-└── react-bits/      # Animated components (Motion, OGL)
+├── react-bits/      # Animated components (Motion, OGL)
+└── hono-inertia/    # Hono + Inertia.js on a Bun server, tested through that server
 ```
 
 **Tech stack per app**: React 19 + Vite + Tailwind CSS 4
