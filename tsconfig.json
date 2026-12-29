@@ -10,6 +10,7 @@
     { "path": "apps/bun-markdown" },
     { "path": "apps/ripple" },
     { "path": "apps/tanstack-start" },
-    { "path": "apps/solid-v2" }
+    { "path": "apps/solid-v2" },
+    { "path": "apps/hono-inertia" }
   ]
 }
