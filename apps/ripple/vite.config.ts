@@ -1,7 +1,8 @@
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 import { ripple } from "@ripple-ts/vite-plugin";
-import { defineConfig } from "vite";
+import { playwright } from "@vitest/browser-playwright";
+import { defineConfig } from "vitest/config";
 
 const ripplePlugins = ripple();
 const rippleTransform = ripplePlugins[0]?.transform;
@@ -26,6 +27,14 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+    },
+  },
+  test: {
+    browser: {
+      enabled: true,
+      provider: playwright(),
+      headless: true,
+      instances: [{ browser: "chromium" }],
     },
   },
 });

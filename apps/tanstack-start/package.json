@@ -6,7 +6,7 @@
     "dev": "bun --bun vite dev --port 3001",
     "build": "bun --bun vite build",
     "preview": "bun --bun vite preview",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run",
     "lint": "oxlint --config ../../.oxlintrc.json --deny-warnings ."
   },
   "dependencies": {
@@ -34,6 +34,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
     "jsdom": "31.3.0",
+    "playwright": "1.66.1",
     "typescript": "7.1.2",
     "vite": "8.4.5",
     "vitest": "5.1.2",
