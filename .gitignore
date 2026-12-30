@@ -14,6 +14,9 @@ out
 coverage
 *.lcov
 
+# vitest browser mode (failure screenshots)
+.vitest
+
 # logs
 logs
 *.log
