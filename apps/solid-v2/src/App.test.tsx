@@ -49,6 +49,25 @@ async function lookUp(url: string) {
   await userEvent.click(form.getByRole("textbox", { name: "Title" }));
 }
 
+// The API functions as they are without a spy.
+const realApi = { ...api };
+
+let dropHeldAnswer: (() => void) | undefined;
+
+// Lets a test keep the fake API from answering until it has checked the screen
+// in between. The fake delay alone is not enough: on a busy machine one click
+// can take longer than the whole delay, and that screen is gone by then.
+function holdAnswer() {
+  let release = () => {};
+  const released = new Promise<void>((resolve, reject) => {
+    release = resolve;
+    dropHeldAnswer = () => reject(new Error("The test ended before the answer was released"));
+  });
+  // afterEach() may drop the answer when no call is waiting for it.
+  released.catch(() => {});
+  return { released, release };
+}
+
 beforeEach(() => {
   localStorage.clear();
   setFakeDelay(40);
@@ -58,6 +77,11 @@ afterEach(() => {
   dispose?.();
   dispose = undefined;
   host.remove();
+  // A test that failed before release() leaves a call waiting. Make it fail, so
+  // that it cannot write to localStorage during the next test.
+  dropHeldAnswer?.();
+  dropHeldAnswer = undefined;
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -108,6 +132,11 @@ describe("adding a bookmark", () => {
     await userEvent.fill(form.getByRole("textbox", { name: "URL" }), "https://vitest.dev");
     await userEvent.fill(form.getByRole("textbox", { name: "Title" }), "Vitest");
     await userEvent.fill(form.getByRole("textbox", { name: "Tags" }), "testing, Tooling");
+    const answer = holdAnswer();
+    vi.spyOn(api, "addBookmark").mockImplementation(async (input) => {
+      await answer.released;
+      return realApi.addBookmark(input);
+    });
     const scrolled = vi.spyOn(Element.prototype, "scrollIntoView");
     await userEvent.click(form.getByRole("button", { name: "Save" }));
 
@@ -122,6 +151,7 @@ describe("adding a bookmark", () => {
     expect(rowElements()[0]?.dataset.id).toMatch(/^pending-/);
     expect(rowElements()[0]?.classList.contains("pending")).toBe(true);
     await expect.element(form.getByRole("button", { name: "Saving…" })).toBeDisabled();
+    answer.release();
 
     await expect.poll(() => rowTitles()).toEqual(["Vitest", "MDN Web Docs", "Vite", "Solid Docs"]);
     await expect.poll(() => rowElements()[0]?.dataset.id ?? "").toMatch(/^b-/);
@@ -137,9 +167,15 @@ describe("adding a bookmark", () => {
     const form = await openAddForm();
     await userEvent.fill(form.getByRole("textbox", { name: "URL" }), "https://vite.dev/");
     await userEvent.fill(form.getByRole("textbox", { name: "Title" }), "Vite again");
+    const answer = holdAnswer();
+    vi.spyOn(api, "addBookmark").mockImplementation(async (input) => {
+      await answer.released;
+      return realApi.addBookmark(input);
+    });
     await userEvent.click(form.getByRole("button", { name: "Save" }));
 
     expect(rowTitles()).toContain("Vite again");
+    answer.release();
     await expect
       .element(form.getByRole("alert"))
       .toHaveTextContent("https://vite.dev is already saved");
@@ -176,6 +212,11 @@ describe("working with rows", () => {
   test("closes the sort menu at once and keeps the old order until the new one arrives", async () => {
     mount();
     await waitForRows(3);
+    const answer = holdAnswer();
+    vi.spyOn(api, "listBookmarks").mockImplementation(async (sort) => {
+      await answer.released;
+      return realApi.listBookmarks(sort);
+    });
     await userEvent.click(page.getByRole("button", { name: /^Sort:/ }));
     await userEvent.click(page.getByRole("menuitemradio", { name: "Title A–Z" }));
 
@@ -185,6 +226,7 @@ describe("working with rows", () => {
     expect(host.textContent).toContain("Updating…");
     expect(rowTitles()).toEqual(["MDN Web Docs", "Vite", "Solid Docs"]);
     expect(host.querySelector('[aria-haspopup="menu"]')?.textContent).toBe("Sort: Title A–Z");
+    answer.release();
 
     await expect.poll(() => rowTitles()).toEqual(["MDN Web Docs", "Solid Docs", "Vite"]);
     await expect.poll(() => host.textContent).not.toContain("Updating…");
