@@ -59,7 +59,7 @@ function renderPage(body: string, styles: string) {
 
 const port = Number(Bun.env.PORT ?? 3000);
 
-Bun.serve({
+const server = Bun.serve({
   port,
   async fetch(req) {
     const url = new URL(req.url);
@@ -78,4 +78,5 @@ Bun.serve({
   },
 });
 
-console.log(`Server running at http://localhost:${port}`);
+// With PORT=0 the system picks the port, so print the one actually in use.
+console.log(`Server running at http://localhost:${server.port}`);
